@@ -1,0 +1,80 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "argendata"
+version = "0.1.0"
+description = "Datos financieros argentinos en una línea de Python: dólar, BCRA, inflación, CEDEARs y bonos."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Nicolas Ortiz Armesto" }]
+keywords = [
+  "argentina",
+  "dolar",
+  "bcra",
+  "inflacion",
+  "cedears",
+  "finanzas",
+  "pandas",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business :: Financial",
+  "Typing :: Typed",
+]
+dependencies = [
+  "pandas>=2.0",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+yfinance = ["yfinance>=0.2.40"]
+charts = ["matplotlib>=3.7"]
+dev = [
+  "pytest>=8.0",
+  "matplotlib>=3.7",
+  "yfinance>=0.2.40",
+  "build>=1.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/nicolasortizzz/argendata"
+Repository = "https://github.com/nicolasortizzz/argendata"
+Issues = "https://github.com/nicolasortizzz/argendata/issues"
+Changelog = "https://github.com/nicolasortizzz/argendata/blob/main/CHANGELOG.md"
+
+[project.scripts]
+argendata = "argendata.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["argendata"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/argendata",
+  "/tests",
+  "/examples",
+  "/docs",
+  "/README.md",
+  "/LICENSE",
+  "/CONTRIBUTING.md",
+  "/CHANGELOG.md",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
+markers = [
+  "live: tests that hit real public APIs (skipped in CI)",
+]
